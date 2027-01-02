@@ -1,8 +1,8 @@
 # João Victor Mendes
 
-**Site Reliability & Production Support Engineer · Cloud · PostgreSQL · Linux · AI-Ops**
+**Site Reliability & Database Reliability Engineer · PostgreSQL · AWS · Kubernetes · Terraform · Linux**
 
-~4 years running and debugging production infrastructure across 500+ corporate environments and FinTech/AI cloud platforms. Focused on PostgreSQL/Aurora internals, saturation triage, Terraform-codified alerting, and keeping small Linux hosts alive under load.
+Site Reliability & Database Reliability Engineer (4+ years in cloud, Linux, and database operations) focused on high-availability AWS infrastructure (EKS, Aurora MySQL, ElastiCache Redis), relational database internals (PostgreSQL, Aurora MySQL), saturation diagnostics, P1/P2 incident response, and Terraform-codified detection engineering. Experience sustaining 500+ corporate database environments and a FinTech/AI cloud platform.
 
 <p>
   <a href="https://rioiguacu.jornalocomercio.com"><img src="https://img.shields.io/badge/Live_Production-Rio_Igua%C3%A7u_Monitor-0f766e?style=flat-square" alt="Live Production"/></a>
@@ -12,42 +12,99 @@
   <img src="https://img.shields.io/badge/Brazil-UTC--3-475569?style=flat-square" alt="Brazil UTC-3"/>
 </p>
 
-## In Production
+---
 
-**[Monitoramento do Rio Iguaçu](https://rioiguacu.jornalocomercio.com)** *(live since Sep 2026)* — Autonomous `systemd` hydrological telemetry pipeline integrating 5 telemetric stations, ANA historical series (since 1930), and Copel/ONS data (**>3.28M records**). Served **2.7M+ requests** and absorbed **43k req/hr** (**>20x baseline**) during a 5.5m flood with zero downtime on a **4 GB RAM / 2 vCPU** VPS using Nginx caching (`ETag`/`Cache-Control`), Python `singleflight` coalescing, `systemd` hardening (`ProtectSystem=strict`), and **120+ immutable symlink releases**.
+## Flagship System in Production
 
-## Selected Public Work
+**Monitoramento do Rio Iguaçu** — Hydrological Telemetry & Flood Simulation ([`rioiguacu.jornalocomercio.com`](https://rioiguacu.jornalocomercio.com)) · *Jun 2026 – Present (live since Sep 2026)*
+- **Ingestion & Data Integrity:** Autonomous 15-min `systemd` pipeline integrating 5 telemetric stations, ANA historical series (since 1930), and Copel/ONS operational data (**>3.28M immutable records**) with strict schema and freshness guards isolating upstream breaks.
+- **Peak-Load Reliability:** Served **2.7M+ requests** on Jornal O Comércio and absorbed **43k req/hr** (**>20x baseline**) during a 5.5m flood event without recorded downtime on a **4 GB RAM / 2 vCPU** VPS via Nginx (`ETag`/`Cache-Control`), pre-computed GeoJSON layers, and Python `singleflight` concurrency; operated with **120+ immutable releases**, symlink rollbacks, Playwright E2E, and `systemd` hardening (`ProtectSystem=strict`).
 
-| Repository | Focus | Verifiable Proof |
+---
+
+## Upstream Open Source
+
+- **Merged — [`open-telemetry/opentelemetry-collector-contrib#55050`](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/55050)** *(Go, CNCF, `+211/-9`, 5 files, Dec 2026)* — Fixed batch serialization failures on non-finite floats (`NaN`, `±Inf`) in the ClickHouse exporter under `json: true` via recursive OTLP JSON string marshaling and unit-test coverage across logs, spans, span events, and span links.
+
+---
+
+## Résumé Claims → Verifiable Public Evidence
+
+| Résumé Claim | Public Repository | What Is Verifiable in CI vs. Field Context |
 |---|---|---|
-| [`pg-linux-diagnostics`](https://github.com/victormends/pg-linux-diagnostics) | PostgreSQL 16 (Linux) | Live Docker CI (`shellcheck` + PG16): slot guard, `pg_blocking_pids`, `pg_toast`, `scram-sha-256`, `EXPLAIN ANALYZE` (`1924 -> 52` blocks) |
-| [`terraform-sre-observability-guardrails`](https://github.com/victormends/terraform-sre-observability-guardrails) | Detection IaC & K8s HA | Terraform `fmt`/`validate` + Kustomize CI: NRQL deadman & distinct-session alerts, CloudWatch Metric Stream allowlists, EKS Spot `DoNotSchedule` |
-| [`linux-bounded-service-ops`](https://github.com/victormends/linux-bounded-service-ops) | Linux SRE | `pytest` CI for `singleflight` deduplication, `systemd` hardening, SQLite GFS backups, and symlink releases backing Rio Iguaçu |
-| [`llm-resilience-gateway`](https://github.com/victormends/llm-resilience-gateway) | AI-Ops Resilience | Zero-dependency Node.js LLM proxy with circuit breakers, token-bucket limits, prompt-injection guards, and fault-injection evals |
-| [`incident-response-runbook`](https://github.com/victormends/incident-response-runbook) | P1/P2 Playbooks & RCA | Sanitized playbooks (`pg_wal`, Aurora MySQL, EKS Spot, `systemd`) with automated markdown/link/secret-hygiene CI |
-| [`atomic-sqlite-fts5-engine`](https://github.com/victormends/atomic-sqlite-fts5-engine) | Storage & Indexing | Atomic SQLite FTS5 builder (`_fsync_file` + `os.replace`) with deferred B-tree indexes, reader-safe swaps, and benchmarks |
+| Upstream Go / OTel Collector fix | [`opentelemetry-collector-contrib#55050`](https://github.com/open-telemetry/opentelemetry-collector-contrib/pull/55050) | **Merged upstream** with Go unit-test coverage across logs, spans, span events & span links |
+| Live hydrological ops (`2.7M+` reqs, `43k req/hr`) | [`rioiguacu.jornalocomercio.com`](https://rioiguacu.jornalocomercio.com) & [`linux-bounded-service-ops`](https://github.com/victormends/linux-bounded-service-ops) | Live site online; `pytest` CI verifies `singleflight` coalescing, `systemd` hardening, SQLite GFS backup & 2-phase pruner |
+| PostgreSQL WAL slots, locks, TOAST & auth (Linux) | [`pg-linux-diagnostics`](https://github.com/victormends/pg-linux-diagnostics) | **Live PostgreSQL 16 Docker CI** runs `shellcheck` & verifies slot guard, `pg_blocking_pids`, `pg_toast`, `scram-sha-256`, and `EXPLAIN ANALYZE` (`1924 -> 52` blocks) |
+| Terraform detection, CloudWatch & EKS Spot HA | [`terraform-sre-observability-guardrails`](https://github.com/victormends/terraform-sre-observability-guardrails) | **Terraform `fmt`/`validate` + Kustomize CI** checks NRQL deadman/session policies, Metric Stream filters & Spot `DoNotSchedule`; employer metrics stay private under NDA |
+| Multi-DB PG recovery & slot automation | [`pg-incident-recovery`](https://github.com/victormends/pg-incident-recovery) | PowerShell CI (`33/33` tests) verifies state machine, verified-dead stale PID cleanup & WAL triage; `~3h -> <5 min` field timings are non-reproducible in mocks |
+| Parallel directory restores (`pg_restore -j 4`) | [`pg-restore-tool`](https://github.com/victormends/pg-restore-tool) | `pytest` CI verifies `-Fd`/`-Fc` `-j` dispatch (excluding `.tar`) & ships [`pg_toast_growth_audit.sql`](https://github.com/victormends/pg-restore-tool/blob/main/sql/pg_toast_growth_audit.sql); `17 -> 7 min` reported from field |
+| P1/P2 playbooks (`pg_wal`, Aurora, EKS, `systemd`) | [`incident-response-runbook`](https://github.com/victormends/incident-response-runbook) | Automated validator CI checks markdown links, fences, sanitization & playbooks on every push |
 
-## Experience Snapshot
+---
 
-- **Monest** *(SRE & Production Support, Aug 2026–Present)* — Cut live Aurora CPU alert openings **~84%** (`2.5 -> 0.4/day`) via Terraform/NRQL; triaged Aurora write contention (Performance Insights / RDS Proxy) and Redis ElastiCache OOMs; shipped CloudWatch Metric Stream allowlists (**~95%** fewer metric series); recovered EC2 root-disk exhaustion via SSM and fixed single-node EKS Spot SPOFs via ArgoCD GitOps.
-- **Pedroso Automação** *(Technical Support L2/L3, Jun 2024–Aug 2026)* — Sustained 500+ environments; eliminated PG WAL disk exhaustion (`pg_replication_slots` + `max_slot_wal_keep_size`), cut 30-DB crash recovery **~3h -> <5 min** and restores **17 -> 7 min** ([`pg-restore-tool`](https://github.com/victormends/pg-restore-tool), `pg_restore -j 4`), and built a 70M+ row `UNLOGGED` PL/pgSQL ETL (**-60%** runtime).
-- **Girafa Comunicação** *(AWS Support, Sep 2022–Apr 2024)* — Operated EC2, RDS MySQL, CloudFront, and Route 53 across **~60 domains**, executing 15+ zero-downtime DNS migrations (`SPF/DKIM/DMARC`), 24h multi-environment security containment, and English technical liaison with US/EU vendors.
+## Production Track Record
 
-## Stack
+**Monest** — *Site Reliability Engineer (SRE / Production Operations)* · `Aug 2026 – Present` *(Credit Recovery FinTech & AI, Remote)*
+- **Detection Engineering & Alert Calibration:** Cut Aurora replica CPU alert triggers **~84%** (**2.5/day to 0.4/day** across 24 days post-deploy) via two-tier Terraform/NRQL policies; audited hundreds of conditions via NerdGraph to ship distinct-session NRQL alerts (**62% fewer triggers** in backtesting) and an Airflow deadman watchdog (**~2h → ~10 min MTTD** in incident replay).
+- **Database Triage & Selective Cache Telemetry:** Investigated Aurora MySQL saturation via AWS Performance Insights to isolate write contention, define per-service pool budgets, and design RDS Proxy pooling; led a Redis ElastiCache OOM post-mortem and shipped Terraform-managed CloudWatch Metric Stream allowlists (an estimated **~95% fewer Redis metric series**, preserving real-time memory-pressure alerting since Nov 2026).
+- **Linux Host Reliability:** Remediated EC2 root-volume exhaustion via AWS SSM under least-privilege IAM; fixed an Airflow scheduler outage masked by shallow proxy checks, configured `systemd` (`Wants=`/`After=network-online.target`) plus `/etc/fstab` `nofail`, and added `OnFailure` Slack alerts across 10 services (**13/13 containers** auto-recovered on reboot).
+- **EKS Spot HA & Scaling:** Eliminated single-node EKS Spot co-location (zero `No Replica` alerts post-merge) via ArgoCD GitOps (`topologySpreadConstraints` `DoNotSchedule`, 2-replica HA) and scaled daytime EKS LLM gateway capacity **+33%** via KEDA (15 → 20 pods, checked against RDS connection ceilings and Karpenter ARM64 headroom).
+- **Keyless IAM & Security Guardrails:** Resolved EKS Pod Identity for AWS SES, hardened Terraform ECS task-role modules for keyless AWS Bedrock access (variable validation blocking wildcard `"*"` policies), and scoped temporary CI/CD grants using `aws:userid` IAM conditions (derived from CloudTrail `principalId`).
+
+**Pedroso Automação** — *Technical Support Engineer (L2/L3)* · `Jun 2024 – Jul 2026` *(500+ environments, 1,500+ users)*
+- **PostgreSQL Internals & Recovery:** Eliminated fleet-wide WAL disk exhaustion via PG12 orphaned `pg_replication_slots` auto-drop (>2 GB / >30 min without active consumer) and PG13+ `max_slot_wal_keep_size`; cut 30-instance crash recovery from **~3h to <5 min** (verified-dead `postmaster.pid` cleanup, wave-based parallel startup), standardized `pg_hba.conf` (`SCRAM-SHA-256` + IP-scoped MD5), automated provisioning (**2h → 7 min**), audited `pg_class`/`pg_toast` growth (~1 GB/mo, serialized audit logs), and cut restores **17 → 7 min** (`pg_restore -j 4` + session tuning).
+- **ETL, Data Recovery & Triage:** Built a **70M+ row (15 GB+)** SQL + PowerShell pipeline using `UNLOGGED` staging tables and parallel pre-cleaning (**-60% runtime**, ~4h → ~1h30); reverse-engineered an undocumented Firebird DB to recover **20 years / 10,000+ items** with zero data loss; authored **20+ runbooks** and LLM-assisted triage with sanitized schemas (**30+ → <5 min** diagnosis).
+
+**Girafa Comunicação Interativa** — *AWS Support Engineer | Cloud Infrastructure & Web Applications* · `Sep 2022 – Apr 2024`
+- **AWS, DNS & Security Response:** Managed EC2, RDS MySQL 8, CloudFront, ACM, and Route 53 across **~60 corporate domains**, executing **15+ DNS zone migrations** (`SPF/DKIM/DMARC`) without reported downtime, containing a multi-environment security incident within **24h** across **10+ environments**, and acting as English technical liaison with US/EU vendors.
+
+---
+
+## Selected Public Repositories
+
+### SRE, Cloud & Reliability
+
+| Repository | Focus | Scope |
+|---|---|---|
+| [`terraform-sre-observability-guardrails`](https://github.com/victormends/terraform-sre-observability-guardrails) | Detection IaC & K8s Spot HA | Reference Terraform modules for NRQL deadman watchdogs, distinct-session alerts, CloudWatch Metric Stream allowlists, and ArgoCD/Kustomize Spot HA |
+| [`linux-bounded-service-ops`](https://github.com/victormends/linux-bounded-service-ops) | Linux SRE & Concurrency | `systemd` hardening, atomic symlink releases, `singleflight` deduplication, and secret-hygiene guards for constrained VPS hosts |
+| [`llm-resilience-gateway`](https://github.com/victormends/llm-resilience-gateway) | AI-Ops Resilience | Zero-dependency Node.js LLM proxy with circuit breakers, token-bucket limits, injection guards, and mock-upstream fault-injection evals |
+| [`open-finance-resilient-client`](https://github.com/victormends/open-finance-resilient-client) | Resilient API Client | FastAPI + `httpx` Open Finance fault-injection sandbox modeling HTTP `428` MFA state binding, selective retries, and `request_id` correlation |
+| [`resilient-batch-reconciler`](https://github.com/victormends/resilient-batch-reconciler) | Fault-Tolerant Batch Ops | Cross-process file-locked reconciler with fail-closed corruption quarantine, idempotent checkpoints, and multi-probe telemetry fusion |
+| [`guarded-forecast-publisher`](https://github.com/victormends/guarded-forecast-publisher) | Data & Release Safety | Contract-gated artifact publisher with SHA-256 input fingerprinting and 200-seed conjugate Empirical Bayes shrinkage |
+
+### Database Reliability (DBRE) & Data Pipelines
+
+| Repository | Focus | Scope |
+|---|---|---|
+| [`pg-linux-diagnostics`](https://github.com/victormends/pg-linux-diagnostics) | Linux PG16 Live Diagnostics | Read-only Bash/SQL toolkit + dry-run slot guard (`pg_blocking_pids`, `pg_toast`, `scram-sha-256`, `EXPLAIN ANALYZE`) tested against live `postgres:16-alpine` in CI |
+| [`incident-response-runbook`](https://github.com/victormends/incident-response-runbook) | Incident Response & RCA | P1/P2 playbooks (`pg_wal`, Aurora MySQL saturation, EKS Spot SPOFs, `systemd` watchdogs), post-mortems, and war-room comms |
+| [`pg-incident-recovery`](https://github.com/victormends/pg-incident-recovery) | Crash-Recovery Orchestration | Multi-cluster PostgreSQL recovery with `pg_controldata` WAL triage, slot monitoring, verified-dead PID cleanup, and bounded retries |
+| [`pg-restore-tool`](https://github.com/victormends/pg-restore-tool) | Restore Automation | Operator-controlled PostgreSQL rebuild/restore CLI (`pg_restore -j` directory/custom, tar, sql) with safe, fast, and unsafe execution profiles |
+| [`atomic-sqlite-fts5-engine`](https://github.com/victormends/atomic-sqlite-fts5-engine) | Storage & Indexing | Atomic SQLite FTS5 index builder (`_fsync_file` + `os.replace`) with deferred B-tree indexes, reader-safe swaps, integrity checks, and benchmarks |
+| [`receita-cnpj-etl-pipeline`](https://github.com/victormends/receita-cnpj-etl-pipeline) | High-Volume ETL | Autonomous ETL and PostgreSQL staging pipeline (`UNLOGGED` tables, `COPY`, parallel pre-cleaning) for large Brazilian federal CNPJ open-data dumps |
+
+---
+
+## Technical Stack
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=aws,kubernetes,terraform,docker,linux,postgres,mysql,redis,python,bash,nginx,git&perline=12&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=aws,kubernetes,terraform,docker,linux,postgres,mysql,redis,python,bash,nginx,git&perline=12&theme=light" />
-    <img src="https://skillicons.dev/icons?i=aws,kubernetes,terraform,docker,linux,postgres,mysql,redis,python,bash,nginx,git&perline=12" height="32" alt="AWS, Kubernetes, Terraform, Docker, Linux, PostgreSQL, MySQL, Redis, Python, Bash, Nginx, Git" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=aws,kubernetes,terraform,docker,linux,postgres,mysql,redis,go,python,bash,nginx&perline=12&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=aws,kubernetes,terraform,docker,linux,postgres,mysql,redis,go,python,bash,nginx&perline=12&theme=light" />
+    <img src="https://skillicons.dev/icons?i=aws,kubernetes,terraform,docker,linux,postgres,mysql,redis,go,python,bash,nginx&perline=12" height="34" alt="AWS, Kubernetes, Terraform, Docker, Linux, PostgreSQL, MySQL, Redis, Go, Python, Bash, Nginx" />
   </picture>
 </p>
 
-**Observability & Ops:** New Relic (`NRQL` · `NerdGraph`) · ArgoCD · Karpenter · `systemd` · AWS SSM · CloudWatch Metric Streams · Playwright
+**Observability, GitOps & Reliability:** OpenTelemetry (OTel Collector) · New Relic (`NRQL` · `NerdGraph`) · CloudWatch Metric Streams · ArgoCD · Karpenter · KEDA · Airflow · `systemd` · AWS SSM · RDS Proxy / Performance Insights
 
-## Background
+---
 
-- **OBMEP** Silver Medalist *(top 0.01% of 18M+)* · **FGV** Data Science & Economics *(full-ride merit scholarship, 4 sem.)* · **IFPR** Systems Analysis *(3 sem.)*
-- **Languages:** English *(Professional Working Proficiency)* · Portuguese *(Native)*
+## Education, Digital Badges & Honors
 
-*CI-verified proofs are public; employer metrics are summarized under NDA. All public repositories are sanitized (no client data, private hostnames, credentials, or internal tickets).*
+- **FGV** — Data Science & Economics *(2020–2022, 4 semesters completed)* · Full-ride national merit scholarship
+- **IFPR** — Systems Analysis & Development *(2023–2024, 3 semesters completed)*
+- **Training & Digital Badges** — AWS Knowledge *(Amazon EKS, Networking Core)* · New Relic Verified Foundation *(NVF)* · Linux Foundation *(LFS148 OpenTelemetry, LFS146 Cilium)*
+- **Honors & Languages** — **OBMEP** Silver Medalist *(2016, top 0.01% among 18M+ competitors)* · English *(Professional Working Proficiency)* · Portuguese *(Native)*
+
+*All public artifacts are sanitized: no client data, private hostnames, credentials, or internal support tickets.*
