@@ -45,11 +45,11 @@ Site Reliability & Database Reliability Engineer (4+ years in cloud, Linux, and 
 ## Production Track Record
 
 **Monest** — *Site Reliability Engineer (SRE / Production Operations)* · `Aug 2026 – Present` *(Credit Recovery FinTech & AI, Remote)*
-- **Detection Engineering & Alert Calibration:** Cut Aurora replica CPU alert triggers **~84%** (**2.5/day to 0.4/day** across 24 days post-deploy) via two-tier Terraform/NRQL policies; audited hundreds of conditions via NerdGraph to ship distinct-session NRQL alerts (**62% fewer triggers** in backtesting) and an Airflow deadman watchdog (**~2h → ~10 min MTTD** in incident replay).
-- **Database Triage & Selective Cache Telemetry:** Investigated Aurora MySQL saturation via AWS Performance Insights to isolate write contention, define per-service pool budgets, and design RDS Proxy pooling; led a Redis ElastiCache OOM post-mortem and shipped Terraform-managed CloudWatch Metric Stream allowlists (an estimated **~95% fewer Redis metric series**, preserving real-time memory-pressure alerting since Nov 2026).
-- **Linux Host Reliability:** Remediated EC2 root-volume exhaustion via AWS SSM under least-privilege IAM; fixed an Airflow scheduler outage masked by shallow proxy checks, configured `systemd` (`Wants=`/`After=network-online.target`) plus `/etc/fstab` `nofail`, and added `OnFailure` Slack alerts across 10 services (**13/13 containers** auto-recovered on reboot).
-- **EKS Spot HA & Scaling:** Eliminated single-node EKS Spot co-location (zero `No Replica` alerts post-merge) via ArgoCD GitOps (`topologySpreadConstraints` `DoNotSchedule`, 2-replica HA) and scaled daytime EKS LLM gateway capacity **+33%** via KEDA (15 → 20 pods, checked against RDS connection ceilings and Karpenter ARM64 headroom).
-- **Keyless IAM & Security Guardrails:** Resolved EKS Pod Identity for AWS SES, hardened Terraform ECS task-role modules for keyless AWS Bedrock access (variable validation blocking wildcard `"*"` policies), and scoped temporary CI/CD grants using `aws:userid` IAM conditions (derived from CloudTrail `principalId`).
+- **Detection Engineering & Alert Calibration:** Cut Aurora replica CPU alert triggers **84%** (**2.5 to 0.4/day** over 24d) via two-tier Terraform/NRQL policies; audited conditions via NerdGraph to ship distinct-session alerts (**62% fewer triggers** in backtesting) and built an Airflow scheduler-heartbeat deadman watchdog (**~2h → ~10 min MTTD** in replay).
+- **Database Triage & Selective Cache Telemetry:** Cut Redis metric series by an estimated **95%** via Terraform-managed CloudWatch Metric Stream allowlists while preserving real-time memory-pressure alerting; led a Redis memory-saturation RCA, diagnosed Aurora MySQL write contention via Performance Insights to calibrate per-service pool budgets, and defined the RDS Proxy architecture.
+- **Linux Host Reliability:** Automated EC2 storage recovery via AWS SSM under least-privilege IAM (full container auto-recovery on reboot); improved Airflow scheduler resilience with heartbeat-based liveness checks, hardened `systemd` (`Wants=`/`After=network-online.target`) plus `/etc/fstab` `nofail`, and added `OnFailure` Slack alerts across core host services.
+- **EKS Spot HA & Scaling:** Eliminated single-node EKS Spot co-location (zero replica-loss alerts) via Argo CD GitOps (`topologySpreadConstraints` `DoNotSchedule`, 2 replicas) and scaled daytime LLM gateway capacity **+33%** via KEDA (15 → 20 pods, validated against database connection budgets and Karpenter ARM64 headroom).
+- **Keyless IAM & Security Guardrails:** Configured EKS Pod Identity for AWS SES, hardened Terraform ECS task-role modules for keyless AWS Bedrock access via variable validation blocking wildcard `"*"` actions, and scoped temporary CI/CD grants using `aws:userid` IAM conditions (derived from CloudTrail `principalId`).
 
 **Pedroso Automação** — *Technical Support Engineer (L2/L3)* · `Jun 2024 – Jul 2026` *(500+ environments, 1,500+ users)*
 - **PostgreSQL Internals & Recovery:** Eliminated fleet-wide WAL disk exhaustion via PG12 orphaned `pg_replication_slots` auto-drop (>2 GB / >30 min without active consumer) and PG13+ `max_slot_wal_keep_size`; cut 30-instance crash recovery from **~3h to <5 min** (verified-dead `postmaster.pid` cleanup, wave-based parallel startup), standardized `pg_hba.conf` (`SCRAM-SHA-256` + IP-scoped MD5), automated provisioning (**2h → 7 min**), audited `pg_class`/`pg_toast` growth (~1 GB/mo, serialized audit logs), and cut restores **17 → 7 min** (`pg_restore -j 4` + session tuning).
@@ -96,7 +96,7 @@ Site Reliability & Database Reliability Engineer (4+ years in cloud, Linux, and 
   </picture>
 </p>
 
-**Observability, GitOps & Reliability:** OpenTelemetry (OTel Collector) · New Relic (`NRQL` · `NerdGraph`) · CloudWatch Metric Streams · ArgoCD · Karpenter · KEDA · Airflow · `systemd` · AWS SSM · RDS Proxy / Performance Insights
+**Observability, GitOps & Reliability:** OpenTelemetry (OTel Collector) · New Relic (`NRQL` · `NerdGraph`) · CloudWatch Metric Streams · Argo CD · Karpenter · KEDA · Airflow · `systemd` · AWS SSM · RDS Proxy / Performance Insights
 
 ---
 
